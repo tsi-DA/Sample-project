@@ -2,7 +2,23 @@
    Adobe Data Layer
    Standardized page, click and form events for Adobe Launch / Analytics.
    ========================================================================== */
+window.adobeDataLayer = window.adobeDataLayer || [];
 
+function pushPageData() {
+    window.adobeDataLayer.push({
+        event: "pageView",
+        page: {
+            pageName: document.title,
+            pageURL: window.location.href,
+            pagePath: window.location.pathname,
+            pageTitle: document.title
+        }
+    });
+
+    console.log("Adobe Data Layer pushed:", window.adobeDataLayer);
+}
+
+pushPageData();
 window.adobeDataLayer = window.adobeDataLayer || [];
 
 function getPageName() {
