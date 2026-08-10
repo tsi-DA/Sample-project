@@ -174,6 +174,25 @@ document.addEventListener("click", function (event) {
   if (link) {
     trackLinkClick(link);
   }
+ document.addEventListener("DOMContentLoaded", function () {
+    pushPageData();
+
+    updateCartCount();
+
+    const toggle = document.querySelector(".nav__toggle");
+    if (toggle) {
+        toggle.addEventListener("click", toggleNav);
+    }
+
+    renderFeatured();
+
+    if (document.getElementById("product-grid")) {
+        renderCategoryFilters();
+        renderProductGrid("All");
+    }
+
+    renderCartPage();
+});
 });
 
 /* ---------- Init ---------- */ document.addEventListener("DOMContentLoaded", function () { // Push Page Details to Adobe Data Layer pushPageData(); updateCartCount(); const toggle = document.querySelector(".nav__toggle"); if (toggle) toggle.addEventListener("click", toggleNav); renderFeatured(); if (document.getElementById("product-grid")) { renderCategoryFilters(); renderProductGrid("All"); } renderCartPage(); });
